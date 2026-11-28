@@ -8,6 +8,7 @@ from routes.auth import router as auth_router
 from routes.bookings import router as bookings_router
 from routes.checkin import router as checkin_router
 from routes.spots import router as spots_router
+from services.db import get_supabase
 
 app = FastAPI(title="ParkSlot")
 
@@ -30,3 +31,10 @@ def index(request: Request):
 def health():
     """Health check endpoint."""
     return {"status": "ok"}
+
+
+@app.get("/db-check")
+def db_check():
+    """Temporary test route to verify Supabase connectivity."""
+    result = get_supabase().table("users").select("id").limit(1).execute()
+    return {"rows": result.data}
