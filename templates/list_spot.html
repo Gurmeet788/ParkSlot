@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}List a Parking Spot — ParkSlot{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+<div class="spot-page">
+    <h2>List a Parking Spot (Owners)</h2>
+
+    <!-- Owner Login Section -->
+    <section class="card" id="authSection">
+        <h3>Owner Login</h3>
+        <p class="hint">Log in with an owner account to list a spot. (Token stored in memory only)</p>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" required placeholder="owner@example.com" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary" id="loginBtn">Log In as Owner</button>
+        </form>
+        <div id="loginStatus" class="status-msg"></div>
+    </section>
+
+    <!-- Spot Listing Form Section -->
+    <section class="card" id="spotSection">
+        <h3>Spot Details</h3>
+        <form id="spotForm">
+            <div class="form-group">
+                <label for="spotTitle">Title</label>
+                <input type="text" id="spotTitle" required placeholder="e.g. Covered Driveway Parking">
+            </div>
+            <div class="form-group">
+                <label for="spotAddress">Address</label>
+                <input type="text" id="spotAddress" required placeholder="e.g. 123 Main Street">
+            </div>
+            <div class="form-group">
+                <label for="spotPrice">Price per Hour (₹ / $)</label>
+                <input type="number" id="spotPrice" min="0" step="0.5" required placeholder="5.00">
+            </div>
+
+            <!-- Location & Map -->
+            <div class="form-group">
+                <label>Location (Tap map to select coordinates)</label>
+                <div class="map-controls">
+                    <button type="button" id="useLocationBtn" class="btn btn-secondary">📍 Use my location</button>
+                </div>
+                <div id="map" style="height: 320px; width: 100%; border-radius: 8px; margin-top: 8px;"></div>
+                <div class="coords-row" style="display: flex; gap: 1rem; margin-top: 8px;">
+                    <div style="flex: 1;">
+                        <label for="spotLat">Latitude</label>
+                        <input type="number" id="spotLat" step="any" required placeholder="e.g. 28.6139" readonly>
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="spotLng">Longitude</label>
+                        <input type="number" id="spotLng" step="any" required placeholder="e.g. 77.2090" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Availability Section -->
+            <div class="availability-section">
+                <h4>Availability Windows</h4>
+                <p class="hint">Specify available time ranges (converted to +05:00 format).</p>
+                <div id="windowsContainer"></div>
+                <button type="button" id="addWindowBtn" class="btn btn-secondary" style="margin-top: 8px;">+ Add Availability Window</button>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <button type="submit" class="btn btn-primary" id="submitSpotBtn">Create Spot & Availability</button>
+            </div>
+        </form>
+
+        <div id="spotStatus" class="status-msg"></div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', path='/js/list_spot.js') }}"></script>
+{% endblock %}

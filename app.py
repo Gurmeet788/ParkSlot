@@ -28,6 +28,18 @@ def index(request: Request):
     return templates.TemplateResponse(request=request, name="base.html")
 
 
+@app.get("/list-spot")
+def list_spot_page(request: Request):
+    """Render the spot listing page for owners."""
+    return templates.TemplateResponse(request=request, name="list_spot.html")
+
+
+@app.get("/search")
+def search_page(request: Request):
+    """Render the spot search and booking page for drivers."""
+    return templates.TemplateResponse(request=request, name="search.html")
+
+
 @app.get("/health")
 def health():
     """Health check endpoint."""
