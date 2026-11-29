@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Search Parking — ParkSlot{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+<h2>Find &amp; Book a Parking Spot</h2>
+
+<!-- Driver Login -->
+<section class="card" id="authSection">
+    <h3>Driver Login</h3>
+    <p class="hint">Log in to book a spot. Token kept in memory only.</p>
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required placeholder="driver@example.com" autocomplete="username">
+        </div>
+        <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Log In</button>
+    </form>
+    <div id="loginStatus" class="status-msg"></div>
+</section>
+
+<!-- Search Section -->
+<section class="card" id="searchSection">
+    <h3>Search Spots</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+        <div class="form-group" style="flex: 1; min-width: 200px;">
+            <label for="searchStart">From</label>
+            <input type="datetime-local" id="searchStart" required>
+        </div>
+        <div class="form-group" style="flex: 1; min-width: 200px;">
+            <label for="searchEnd">To</label>
+            <input type="datetime-local" id="searchEnd" required>
+        </div>
+    </div>
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <button type="button" id="useLocationBtn" class="btn btn-secondary">📍 Use my location</button>
+        <button type="button" id="searchBtn" class="btn btn-primary">Search Nearby Spots</button>
+    </div>
+    <p class="hint" id="locationHint">Tap "Use my location" or click the map to set your position, then search.</p>
+    <div id="map" style="height: 350px; border-radius: 8px; margin-bottom: 1rem;"></div>
+    <div id="searchStatus" class="status-msg"></div>
+</section>
+
+<!-- Results -->
+<section class="card" id="resultsSection" style="display: none;">
+    <h3>Results</h3>
+    <ul id="resultsList" style="list-style: none; padding: 0; margin: 0;"></ul>
+</section>
+
+<!-- Booking Form -->
+<section class="card" id="bookingSection" style="display: none;">
+    <h3>Book this Spot</h3>
+    <div id="selectedSpotInfo" style="margin-bottom: 1rem; padding: 0.75rem; background: var(--bg); border-radius: 8px;"></div>
+    <form id="bookingForm">
+        <div class="form-group">
+            <label for="plateNumber">Plate Number</label>
+            <input type="text" id="plateNumber" required placeholder="e.g. DL-01-AB-1234">
+        </div>
+        <button type="submit" class="btn btn-primary">Book this Slot</button>
+    </form>
+    <div id="bookingStatus" class="status-msg"></div>
+</section>
+
+<!-- Confirmation -->
+<section class="card" id="confirmSection" style="display: none;">
+    <h3>✅ Booking Confirmed!</h3>
+    <div id="confirmDetails" style="margin-bottom: 1rem;"></div>
+    <div>
+        <p style="font-weight: 600; margin-bottom: 0.5rem;">Your QR Check-In Code:</p>
+        <img id="qrImage" src="" alt="QR Code" style="max-width: 240px; border-radius: 8px; border: 1px solid var(--border);">
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', path='/js/search.js') }}"></script>
+{% endblock %}
