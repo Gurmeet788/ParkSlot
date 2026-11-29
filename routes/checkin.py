@@ -63,12 +63,12 @@ def _parse_time_range(time_range_str: str) -> tuple[datetime, datetime, str, str
 
 
 def _run_checkin_guards(booking: dict) -> tuple[str, str]:
-    """Guards for executing check-in: status, already used, and time window."""
+    """Guards for executing check-in: status, already checked-in, and time window."""
     if booking["status"] != "confirmed":
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Booking cancelled")
 
     if booking.get("checked_in_at"):
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Already used")
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Already checked in")
 
     start_dt, end_dt, start_iso, end_iso = _parse_time_range(booking["time_range"])
 
@@ -99,7 +99,7 @@ def verify_token_route(token: str):
     elif now < start_dt:
         message = f"Check-in opens at {start_iso}"
     elif now >= end_dt:
-        message = "Booking time has passed"
+        message = "Booking has ended"
     else:
         message = "Ready to check in"
 
@@ -124,7 +124,7 @@ def checkin_route(
     booking, spot = _load_booking_and_spot(token)
 
     if str(spot["owner_id"]) != str(current_user["id"]):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not the spot owner")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not the owner of this spot")
 
     _run_checkin_guards(booking)
 

@@ -40,6 +40,12 @@ def search_page(request: Request):
     return templates.TemplateResponse(request=request, name="search.html")
 
 
+@app.get("/checkin")
+def checkin_page(request: Request):
+    """Render the QR check-in page for owners."""
+    return templates.TemplateResponse(request=request, name="checkin.html")
+
+
 @app.get("/health")
 def health():
     """Health check endpoint."""

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}QR Check-In — ParkSlot{% endblock %}
+
+{% block content %}
+<h2>Owner QR Check-In</h2>
+
+<!-- Owner Login Box -->
+<section class="card" id="authSection">
+    <h3>Owner Login</h3>
+    <p class="hint">Log in with your owner account to check in drivers. Token is kept in memory only.</p>
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required placeholder="owner@example.com" autocomplete="username">
+        </div>
+        <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Log In</button>
+    </form>
+    <div id="loginStatus" class="status-msg"></div>
+</section>
+
+<!-- QR Scanner & Manual Lookup -->
+<section class="card" id="scannerSection">
+    <h3>Scan Driver QR Code</h3>
+    <div id="qrReader" style="width: 100%; max-width: 420px; margin: 0 auto 1rem auto;"></div>
+    <div id="cameraStatus" class="status-msg"></div>
+
+    <form id="lookupForm" style="margin-top: 1.25rem;">
+        <div class="form-group">
+            <label for="tokenInput">Or Enter Token Manually</label>
+            <div class="coords-row">
+                <input type="text" id="tokenInput" required placeholder="Paste booking QR token" style="flex: 1;">
+                <button type="submit" id="lookupBtn" class="btn btn-secondary">Look up</button>
+            </div>
+        </div>
+    </form>
+    <div id="lookupStatus" class="status-msg"></div>
+</section>
+
+<!-- Booking Verification & Check-In Result -->
+<section class="card" id="verifySection" style="display: none;">
+    <h3>Booking Details</h3>
+    <div id="bookingDetails" style="font-size: 1.15rem; line-height: 1.7;">
+        <p><strong>Spot:</strong> <span id="detailTitle"></span></p>
+        <p><strong>Address:</strong> <span id="detailAddress"></span></p>
+        <p><strong>Start:</strong> <span id="detailStart"></span></p>
+        <p><strong>End:</strong> <span id="detailEnd"></span></p>
+        <p><strong>Plate Number:</strong> <span id="detailPlate"></span></p>
+        <p style="font-size: 1.25rem; font-weight: 700; margin-top: 0.75rem;">
+            <span id="detailMessage"></span>
+        </p>
+    </div>
+
+    <div style="margin-top: 1.25rem;">
+        <button type="button" id="checkinBtn" class="btn btn-primary" style="display: none; font-size: 1.1rem; padding: 0.85rem 1.5rem;">
+            Check in
+        </button>
+    </div>
+    <div id="checkinStatus" class="status-msg"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', path='/js/checkin.js') }}"></script>
+{% endblock %}
