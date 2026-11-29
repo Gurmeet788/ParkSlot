@@ -2,13 +2,14 @@
 
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from pydantic import BaseModel, model_validator
 
 from services.auth import get_current_user
 from services.booking_service import create_booking as svc_create_booking
 from services.db import get_supabase
 from services.geo import haversine_km
+from services.qr_service import make_qr_png
 
 router = APIRouter(tags=["bookings"])
 
@@ -92,3 +93,47 @@ def create_booking(
         end=payload.end,
         plate_number=payload.plate_number,
     )
+
+
+@router.get("/bookings/{booking_id}/qr")
+def get_booking_qr(
+    booking_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Return a QR code PNG for a booking the caller owns or is the spot owner of."""
+    sb = get_supabase()
+
+    booking_res = (
+        sb.table("bookings")
+        .select("id, driver_id, spot_id, qr_token")
+        .eq("id", booking_id)
+        .limit(1)
+        .execute()
+    )
+    if not booking_res.data:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Booking not found")
+
+    booking = booking_res.data[0]
+    user_id = str(current_user["id"])
+
+    # Driver can always access their own booking
+    is_driver = str(booking["driver_id"]) == user_id
+
+    # Owner of the spot can also access
+    is_spot_owner = False
+    if not is_driver:
+        spot_res = (
+            sb.table("spots")
+            .select("owner_id")
+            .eq("id", booking["spot_id"])
+            .limit(1)
+            .execute()
+        )
+        if spot_res.data and str(spot_res.data[0]["owner_id"]) == user_id:
+            is_spot_owner = True
+
+    if not is_driver and not is_spot_owner:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
+
+    png_bytes = make_qr_png(booking["qr_token"])
+    return Response(content=png_bytes, media_type="image/png")
