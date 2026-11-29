@@ -2,12 +2,32 @@
 
 from datetime import datetime
 
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel, model_validator
 
+from services.auth import get_current_user
+from services.booking_service import create_booking as svc_create_booking
 from services.db import get_supabase
 from services.geo import haversine_km
 
 router = APIRouter(tags=["bookings"])
+
+
+class CreateBookingRequest(BaseModel):
+    """Input payload for creating a booking."""
+
+    spot_id: str
+    start: datetime
+    end: datetime
+    plate_number: str
+
+    @model_validator(mode="after")
+    def validate_range(self):
+        if (self.start.tzinfo is None) != (self.end.tzinfo is None):
+            raise ValueError("start and end must both include or omit timezone")
+        if self.end <= self.start:
+            raise ValueError("end must be after start")
+        return self
 
 
 @router.get("/spots/search")
@@ -59,7 +79,16 @@ def search_spots(
     return {"spots": matches}
 
 
-@router.post("/bookings")
-def create_booking():
-    """Create a booking for a parking spot."""
-    return {"message": "Booking creation stub"}
+@router.post("/bookings", status_code=status.HTTP_201_CREATED)
+def create_booking(
+    payload: CreateBookingRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """Create a confirmed booking for any logged-in user."""
+    return svc_create_booking(
+        spot_id=payload.spot_id,
+        driver_id=current_user["id"],
+        start=payload.start,
+        end=payload.end,
+        plate_number=payload.plate_number,
+    )
