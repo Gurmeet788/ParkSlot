@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ParkSlot{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body>
+    <header class="site-header" style="display: flex; align-items: center; justify-content: space-between;">
+        <a href="/" class="brand">ParkSlot</a>
+        <nav style="display: flex; gap: 1rem; align-items: center;">
+            <a href="/" style="color: var(--text); text-decoration: none; font-size: 0.95rem;">Home</a>
+            <a href="/search" style="color: var(--text); text-decoration: none; font-size: 0.95rem;">Find a Spot</a>
+            <a href="/list-spot" style="color: var(--text); text-decoration: none; font-size: 0.95rem;">List a Spot</a>
+            <a href="/checkin" style="color: var(--text); text-decoration: none; font-size: 0.95rem;">Check-In</a>
+            <a href="/register" id="navAuthLink" style="color: var(--text); text-decoration: none; font-size: 0.95rem;">Log in</a>
+            <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm" style="display: none;">Log out</button>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}
+        <h1>ParkSlot</h1>
+        <p>Find, book, and check in to parking spots.</p>
+        {% endblock %}
+    </main>
+    <script src="{{ url_for('static', path='/js/main.js') }}"></script>
+    <script src="{{ url_for('static', path='/js/config.js') }}"></script>
+    <script src="{{ url_for('static', path='/js/auth.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
+
