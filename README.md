@@ -1,108 +1,293 @@
-ParkSlot
+🚗 ParkSlot
 
-Share your free parking slot with nearby drivers.
+Share your free parking spot. Help nearby drivers find a place to park.
 
-ParkSlot is a web app where people with a spare parking spot can list the times it's free, and nearby drivers can find and book those times. Each booking gets a QR code, which the owner scans at the gate to check the driver in.
+""Live Demo" (https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)" (https://parkslot-e11j.onrender.com/)
 
-Built for the Problem to Product Hackathon (GDG on Campus COMSATS Lahore), Theme 01: Smart Society & Civic Innovation.
+ParkSlot is a location-based parking-sharing web application that connects people with unused parking spaces to drivers looking for convenient and safe parking. Spot owners can list their parking spaces and available time slots, while drivers can search, book, and verify their reservations using QR codes.
 
-The problem
+🌐 Live Application: https://parkslot-e11j.onrender.com/
 
-Drivers in busy Karachi office areas often struggle to find safe parking, while some office spots sit empty during working hours. There's no simple way for the owner of a free spot to share it, or for a driver to know the time is actually available.
+Built for the Problem to Product Hackathon organized by GDG on Campus COMSATS Lahore.
 
-The solution
-Owners sign up, list their spot on a map, and add the times it's free.
-Drivers sign up, search by location and time, and book a free slot.
-Booking blocks that time for everyone else. The database itself prevents two bookings for the same spot and time.
-QR check-in: the driver gets a QR code. When the car arrives, the owner scans it, confirms the plate number, and checks the driver in. A QR code can only be used once.
-Features
-Sign up and log in as an owner or a driver
-List a parking spot with a map location and availability times
-Search for spots near a location and a time
-Book a slot, with protection against double-booking
-Show a QR code for each booking
-Check in with a camera scanner or a typed code, owner only
-Pakistan defaults: Karachi map, Pakistan time, PKR prices
-Tech stack
-Backend: FastAPI (Python), with Pydantic for validation
-Database: Supabase (PostgreSQL), with an exclusion constraint for overlapping bookings
-Auth: JWT tokens, bcrypt password hashing
-Frontend: HTML, CSS, and JavaScript with Jinja2 templates
-Maps: Leaflet with OpenStreetMap
-QR: qrcode (Python) to generate, html5-qrcode (browser) to scan
-Testing: pytest and FastAPI's TestClient
-Hosting: Render
-Project structure
+Theme 01: Smart Society & Civic Innovation
+
+---
+
+📌 The Problem
+
+Finding safe and available parking in busy office areas of Karachi can be frustrating. Drivers often waste time searching for parking, while many privately owned parking spaces remain unused during working hours.
+
+There is no simple way for parking owners to share their available spaces or for drivers to know whether a parking spot is genuinely available at a particular time.
+
+💡 The Solution
+
+ParkSlot creates a shared parking ecosystem where parking owners can make their unused spaces available to nearby drivers.
+
+- For Owners: Register, list your parking spot on a map, and define available time slots.
+- For Drivers: Search for nearby parking spaces, check availability, and book a suitable time.
+- For Both: Get a reliable booking process with QR-based verification at the parking entrance.
+
+ParkSlot helps utilize existing parking resources more efficiently while reducing the time drivers spend searching for parking.
+
+---
+
+✨ Key Features
+
+👤 User Authentication
+
+- Separate registration for parking owners and drivers.
+- Secure login using JWT authentication.
+- Password hashing with bcrypt.
+
+🅿️ Parking Spot Management
+
+- Owners can list their parking spaces.
+- Add parking locations using an interactive map.
+- Define available dates and time windows.
+- Manage listed parking spaces.
+
+🔍 Smart Parking Search
+
+- Search for available parking near a selected location.
+- Filter results based on the required date and time.
+- Display parking locations on an interactive map.
+- Show available parking slots to drivers.
+
+📅 Booking Management
+
+- Drivers can book available parking slots.
+- Bookings must fit entirely within an owner's availability window.
+- Prevent overlapping bookings for the same parking spot.
+- Database-level constraints provide protection against double-booking.
+
+📱 QR Code Check-in
+
+- Generate a unique QR code for every booking.
+- Drivers show their QR code when arriving at the parking spot.
+- Owners scan the QR code using their camera or enter the booking code manually.
+- Owners confirm the vehicle's registration plate before check-in.
+- Each QR code can only be used once.
+
+🇵🇰 Pakistan-Friendly Defaults
+
+- Default map location: Karachi, Pakistan.
+- Local timezone: Pakistan Standard Time (PKT).
+- Currency: Pakistani Rupee (PKR).
+
+---
+
+🛠️ Tech Stack
+
+Component| Technology
+Backend| Python, FastAPI
+Validation| Pydantic
+Database| Supabase (PostgreSQL)
+Authentication| JWT, bcrypt
+Frontend| HTML, CSS, JavaScript
+Templates| Jinja2
+Maps| Leaflet, OpenStreetMap
+QR Generation| qrcode (Python)
+QR Scanning| html5-qrcode
+Testing| pytest, FastAPI TestClient
+Hosting| Render
+
+Database Highlights
+
+- PostgreSQL for persistent data storage.
+- Exclusion constraints to prevent overlapping bookings.
+- Database-level protection against conflicting reservations.
+
+---
+
+⚙️ How It Works
+
+🏠 Owner Workflow
+
+1. Register as "I have a spot".
+2. Log in to your owner account.
+3. Add a parking spot and select its location on the map.
+4. Define the available dates and time windows.
+5. Receive parking bookings from nearby drivers.
+6. Scan the driver's QR code at the entrance.
+7. Confirm the vehicle registration plate and check in the driver.
+
+🚘 Driver Workflow
+
+1. Register as "I'm looking for parking".
+2. Log in to your driver account.
+3. Search for parking spots near your desired location.
+4. Select a suitable date and available time.
+5. Book the parking slot.
+6. Receive a QR code for your booking.
+7. Show the QR code to the parking owner when arriving.
+
+🔒 Booking Rules
+
+- A booking must fit completely inside an owner's availability window.
+- Two confirmed bookings cannot overlap for the same parking spot.
+- The database enforces the booking overlap restriction.
+- A QR code can only be used once for check-in.
+- Only the parking spot owner can currently verify and check in drivers.
+
+---
+
+📂 Project Structure
+
 parkslot/
-├── app.py              # FastAPI entry point and page routes
-├── config.py           # Settings loaded from .env
-├── schema.sql          # Supabase tables and the booking overlap rule
-├── requirements.txt
-├── .env.example        # Variable names only, no real values
-├── routes/             # auth, spots, bookings, checkin
-├── services/           # database client, auth helpers, geo, booking, QR
-├── templates/          # HTML pages
+│
+├── app.py                  # FastAPI entry point and page routes
+├── config.py               # Environment-based configuration
+├── schema.sql              # Database tables and booking constraints
+├── requirements.txt        # Python dependencies
+├── .env.example            # Environment variable template
+│
+├── routes/
+│   ├── auth.py             # Authentication routes
+│   ├── spots.py            # Parking spot routes
+│   ├── bookings.py         # Booking routes
+│   └── checkin.py          # QR check-in routes
+│
+├── services/
+│   ├── database.py         # Database client
+│   ├── auth.py             # Authentication helpers
+│   ├── geo.py              # Location and distance utilities
+│   ├── booking.py          # Booking business logic
+│   └── qr.py               # QR code generation and verification
+│
+├── templates/              # Jinja2 HTML templates
+│
 ├── static/
-│   ├── css/style.css
-│   └── js/             # auth.js, register.js, list_spot.js, search.js, checkin.js
-└── tests/              # booking, check-in, and auth tests
-How it works
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       ├── auth.js
+│       ├── register.js
+│       ├── list_spot.js
+│       ├── search.js
+│       └── checkin.js
+│
+└── tests/
+    ├── test_auth.py
+    ├── test_booking.py
+    └── test_checkin.py
 
-Owner: sign up as "I have a spot" → list spot on map → add availability windows → check in drivers at the gate.
+---
 
-Driver: sign up as "I'm looking for parking" → search by location and time → book → show the QR code at the gate.
+🚀 Getting Started
 
-Booking rules: a booking must fit inside an availability window, and two confirmed bookings can't overlap for the same spot.
+Follow these steps to run ParkSlot locally.
 
-Setup
+1. Clone the Repository
 
-1. Clone and create a virtual environment
-
-bash
 git clone https://github.com/YOUR_USERNAME/parkslot.git
 cd parkslot
+
+2. Create a Virtual Environment
+
+Windows (PowerShell):
+
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+venv\Scripts\Activate.ps1
+
+Linux / macOS:
+
+python -m venv venv
+source venv/bin/activate
+
+3. Install Dependencies
+
 pip install -r requirements.txt
 
-2. Create a Supabase project at supabase.com. Open the SQL Editor, paste the contents of schema.sql, and run it.
+4. Configure Supabase
 
-3. Create a .env file in the project root, based on .env.example:
+1. Create a project at "Supabase" (https://supabase.com/).
+2. Open the Supabase SQL Editor.
+3. Copy the contents of "schema.sql".
+4. Execute the SQL script to create the required database tables and constraints.
+
+5. Configure Environment Variables
+
+Create a ".env" file in the project root using ".env.example" as a reference.
 
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=your-secret-key
-JWT_SECRET=a-long-random-string
+JWT_SECRET=your-long-random-secret
 
-Never commit .env to GitHub.
+Important: Never commit your ".env" file or expose your Supabase service role key in frontend code or public repositories.
 
-4. Run the app
+6. Run the Application
 
-bash
 uvicorn app:app --reload
 
-Open http://127.0.0.1:8000.
+Open your browser and visit:
 
-5. Run the tests
+http://127.0.0.1:8000
 
-bash
+7. Run Tests
+
 pytest
-Demo login
 
-Create these accounts through the sign-up page, then use them to test:
+---
 
-Owner: owner.test@example.com / Test@1234
-Driver: driver.test@example.com / Test@1234
-Known limitations (MVP)
-Payments are not included. Bookings are free for the demo.
-Only the spot owner can check in a car. A separate attendant role is planned.
-Checkout is not included. Early departures don't release unused time yet.
-Distance is straight-line, not road distance.
-Owners who delete availability that already has bookings are not blocked yet.
-Notifications (email, SMS) are not included.
-Planned features
-Separate attendant login for guards, limited to check-in
-Early checkout that releases unused time to other drivers
-Payments through JazzCash, Easypaisa, or a bank gateway
-Email and SMS reminders
-HttpOnly cookie login for stronger security
-Road-based distance and travel time
+🧪 Demo Accounts
+
+Create the following accounts through the registration page to test both user workflows.
+
+Role| Email| Password
+Owner| owner.test@example.com| Test@1234
+Driver| driver.test@example.com| Test@1234
+
+---
+
+⚠️ Current Limitations (MVP)
+
+ParkSlot is currently an MVP developed to demonstrate the core parking-sharing workflow.
+
+The following features are not yet implemented:
+
+- Payments: All bookings are free in the current demo.
+- Attendant Access: Only the parking spot owner can check in a driver.
+- Early Checkout: Unused parking time is not automatically released.
+- Distance Calculation: Search uses straight-line distance rather than actual road distance.
+- Availability Management: Owners are not yet prevented from deleting availability windows that contain existing bookings.
+- Notifications: Email and SMS notifications are not currently supported.
+
+---
+
+🔮 Future Improvements
+
+The following features are planned for future development:
+
+- [ ] Separate attendant/guard login with limited check-in permissions.
+- [ ] Early checkout to release unused parking time.
+- [ ] Payment integration through JazzCash, Easypaisa, or other Pakistani payment gateways.
+- [ ] Email and SMS booking confirmations and reminders.
+- [ ] HttpOnly cookie-based authentication for improved security.
+- [ ] Road-based distance and estimated travel time.
+- [ ] Improved booking and availability management.
+- [ ] Better owner and driver dashboards.
+
+---
+
+🌍 Vision
+
+ParkSlot aims to make urban parking smarter by connecting unused parking resources with people who need them.
+
+By encouraging shared parking, the platform can help reduce unnecessary parking searches, improve the utilization of existing spaces, and contribute to a more efficient urban environment.
+
+Park smarter. Share better. ParkSlot. 🚗
+
+---
+
+🏆 Hackathon
+
+Developed for the Problem to Product Hackathon by GDG on Campus COMSATS Lahore.
+
+Theme: Smart Society & Civic Innovation
+
+---
+
+<p align="center">
+  Made with ❤️ to make urban parking smarter.
+</p>
