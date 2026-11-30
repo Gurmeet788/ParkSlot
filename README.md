@@ -91,7 +91,7 @@ Demo login
 Create these accounts through the sign-up page, then use them to test:
 
 Owner: owner.test@example.com / Test@1234
-Driver: ali.raza.test@example.com / Test@1234
+Driver: driver.test@example.com / Test@1234
 Known limitations (MVP)
 Payments are not included. Bookings are free for the demo.
 Only the spot owner can check in a car. A separate attendant role is planned.
