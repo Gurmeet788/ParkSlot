@@ -31,12 +31,20 @@ function syncAuthUI(authSectionId = "authSection") {
     const hasToken = Boolean(getToken());
     const authSection = document.getElementById(authSectionId);
     const logoutBtn = document.getElementById("logoutBtn");
+    const navAuthLink = document.getElementById("navAuthLink");
+    const navSignUpBtn = document.getElementById("navSignUpBtn");
 
     if (authSection) {
         authSection.style.display = hasToken ? "none" : "block";
     }
     if (logoutBtn) {
         logoutBtn.style.display = hasToken ? "inline-flex" : "none";
+    }
+    if (navAuthLink) {
+        navAuthLink.style.display = hasToken ? "none" : "inline";
+    }
+    if (navSignUpBtn) {
+        navSignUpBtn.style.display = hasToken ? "none" : "inline-flex";
     }
 }
 

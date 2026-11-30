@@ -10,8 +10,12 @@
     <header class="site-header">
         <a href="/" class="brand">ParkSlot</a>
         <nav class="home-nav">
-            <a href="/register">Log in</a>
-            <a href="/register" class="btn btn-primary btn-sm">Sign up</a>
+            <a href="/search">Find a Spot</a>
+            <a href="/list-spot">List a Spot</a>
+            <a href="/checkin">Check-In</a>
+            <a href="/register" id="navAuthLink">Log in</a>
+            <a href="/register" class="btn btn-primary btn-sm" id="navSignUpBtn">Sign up</a>
+            <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm" style="display: none;">Log out</button>
         </nav>
     </header>
 
@@ -20,8 +24,8 @@
             <h1>Your empty parking slot, earning while you're away</h1>
             <p class="home-subtitle">List your unused driveway or spot in minutes, or book guaranteed nearby parking with instant QR check-in.</p>
             <div class="home-cta-group">
-                <a href="/register?role=owner" class="btn btn-primary btn-lg">I have a spot</a>
-                <a href="/register?role=driver" class="btn btn-secondary btn-lg">I need parking</a>
+                <a href="/search" class="btn btn-primary btn-lg">Find Parking Now</a>
+                <a href="/list-spot" class="btn btn-secondary btn-lg">List Your Space</a>
             </div>
         </section>
 
@@ -93,5 +97,6 @@
             </span>
         </div>
     </footer>
+    <script src="{{ url_for('static', path='/js/auth.js') }}"></script>
 </body>
 </html>
