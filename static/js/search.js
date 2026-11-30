@@ -1,6 +1,3 @@
-// In-memory token; never touches localStorage
-let driverToken = null;
-
 // Map state
 let map = null;
 let driverMarker = null;
@@ -115,10 +112,12 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.detail || "Login failed");
-            driverToken = data.access_token;
+            saveToken(data.access_token);
+            syncAuthUI();
             setStatus("loginStatus", `Logged in as ${data.user.name || data.user.email}`, "success");
         } catch (err) {
-            driverToken = null;
+            clearToken();
+            syncAuthUI();
             setStatus("loginStatus", "Error: " + err.message, "error");
         }
     });
@@ -224,7 +223,8 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
         clearStatus("bookingStatus");
 
-        if (!driverToken) {
+        if (!getToken()) {
+            syncAuthUI();
             setStatus("bookingStatus", "Please log in first.", "error");
             return;
         }
@@ -239,10 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             const res = await fetch("/bookings", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${driverToken}`
-                },
+                headers: authHeaders({ "Content-Type": "application/json" }),
                 body: JSON.stringify({
                     spot_id: selectedSpot.id,
                     start: bookingStart,
@@ -250,6 +247,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     plate_number: plate
                 })
             });
+            if (res.status === 401) {
+                clearToken();
+                syncAuthUI();
+                setStatus("bookingStatus", "Session expired. Please log in again.", "error");
+                return;
+            }
             const data = await res.json();
 
             if (res.status === 409) {
@@ -276,7 +279,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 <p><strong>Status:</strong> confirmed</p>`;
 
             // Load QR image
-            document.getElementById("qrImage").src = `/bookings/${bookingId}/qr?token=${encodeURIComponent(driverToken)}`;
             fetchQr(bookingId);
         } catch (err) {
             setStatus("bookingStatus", "Error: " + err.message, "error");
@@ -307,11 +309,16 @@ function selectSpot(spot, index) {
 // ── QR image (fetched with Authorization header, displayed as blob URL) ───────
 
 async function fetchQr(bookingId) {
-    if (!driverToken) return;
+    if (!getToken()) return;
     try {
         const res = await fetch(`/bookings/${bookingId}/qr`, {
-            headers: { "Authorization": `Bearer ${driverToken}` }
+            headers: authHeaders()
         });
+        if (res.status === 401) {
+            clearToken();
+            syncAuthUI();
+            throw new Error("Unauthorized");
+        }
         if (!res.ok) throw new Error("QR fetch failed");
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);

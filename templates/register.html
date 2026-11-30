@@ -8,8 +8,9 @@
 </head>
 <body class="auth-page">
     <main class="auth-wrapper">
-        <div class="auth-brand-row">
+        <div class="auth-brand-row" style="display: flex; align-items: center; justify-content: space-between;">
             <a href="/" class="brand">ParkSlot</a>
+            <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm" style="display: none;">Log out</button>
         </div>
 
         <section class="card auth-card">
@@ -56,6 +57,7 @@
         </section>
     </main>
 
+    <script src="{{ url_for('static', path='/js/auth.js') }}"></script>
     <script src="{{ url_for('static', path='/js/register.js') }}"></script>
 </body>
 </html>

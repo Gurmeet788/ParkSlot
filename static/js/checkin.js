@@ -1,5 +1,3 @@
-// Owner JWT kept strictly in memory (never localStorage)
-let ownerToken = null;
 let currentToken = null;
 let html5QrCode = null;
 let isScannerRunning = false;
@@ -140,10 +138,12 @@ document.addEventListener("DOMContentLoaded", () => {
             if (data.user && data.user.role !== "owner") {
                 throw new Error("Account is not an owner account.");
             }
-            ownerToken = data.access_token;
+            saveToken(data.access_token);
+            syncAuthUI();
             setStatus("loginStatus", `Logged in as ${data.user.name || data.user.email}`, "success");
         } catch (err) {
-            ownerToken = null;
+            clearToken();
+            syncAuthUI();
             setStatus("loginStatus", "Login error: " + err.message, "error");
         }
     });
@@ -161,7 +161,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("checkinBtn").addEventListener("click", async () => {
         clearStatus("checkinStatus");
 
-        if (!ownerToken) {
+        if (!getToken()) {
+            syncAuthUI();
             setStatus("checkinStatus", "Please log in as the spot owner above first.", "error");
             return;
         }
@@ -177,8 +178,15 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             const res = await fetch(`/verify/${encodeURIComponent(currentToken)}/checkin`, {
                 method: "POST",
-                headers: { "Authorization": `Bearer ${ownerToken}` }
+                headers: authHeaders()
             });
+            if (res.status === 401) {
+                clearToken();
+                syncAuthUI();
+                setStatus("checkinStatus", "Session expired. Please log in again.", "error");
+                btn.disabled = false;
+                return;
+            }
             const data = await res.json();
 
             if (!res.ok) {

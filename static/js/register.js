@@ -1,5 +1,4 @@
-// Keep auth token strictly in memory (never localStorage)
-let authToken = null;
+// Auth mode and role selection state
 let mode = "signup"; // "signup" | "login"
 let selectedRole = null; // "owner" | "driver" | null
 
@@ -137,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const loginData = await loginRes.json();
-            authToken = loginData.access_token || null;
+            saveToken(loginData.access_token);
 
             const resolvedRole = (loginData.user && loginData.user.role) || selectedRole;
             redirectByRole(resolvedRole);

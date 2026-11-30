@@ -1,6 +1,3 @@
-// In-memory token storage (NOT in localStorage)
-let ownerToken = null;
-
 // Leaflet Map & Marker
 let map = null;
 let marker = null;
@@ -137,12 +134,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error("Account role is not 'owner'. Spot listing requires an owner account.");
             }
 
-            // Save token strictly in memory
-            ownerToken = data.access_token;
+            // Save token in localStorage and hide login form
+            saveToken(data.access_token);
+            syncAuthUI();
             loginStatus.textContent = `Logged in as ${data.user.name || data.user.email} (Owner)`;
             loginStatus.className = "status-msg success";
         } catch (err) {
-            ownerToken = null;
+            clearToken();
+            syncAuthUI();
             loginStatus.textContent = "Login Error: " + err.message;
             loginStatus.className = "status-msg error";
         }
@@ -155,7 +154,8 @@ document.addEventListener("DOMContentLoaded", () => {
     spotForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        if (!ownerToken) {
+        if (!getToken()) {
+            syncAuthUI();
             spotStatus.textContent = "Error: Please log in with your owner account above first.";
             spotStatus.className = "status-msg error";
             return;
@@ -204,10 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Step 1: POST /spots
             const spotRes = await fetch("/spots", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${ownerToken}`
-                },
+                headers: authHeaders({ "Content-Type": "application/json" }),
                 body: JSON.stringify({
                     title,
                     address,
@@ -216,6 +213,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     lng
                 })
             });
+
+            if (spotRes.status === 401) {
+                clearToken();
+                syncAuthUI();
+                throw new Error("Session expired. Please log in again.");
+            }
 
             const createdSpot = await spotRes.json();
             if (!spotRes.ok) {
@@ -230,12 +233,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 for (let i = 0; i < windows.length; i++) {
                     const availRes = await fetch(`/spots/${spotId}/availability`, {
                         method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "Authorization": `Bearer ${ownerToken}`
-                        },
+                        headers: authHeaders({ "Content-Type": "application/json" }),
                         body: JSON.stringify(windows[i])
                     });
+                    if (availRes.status === 401) {
+                        clearToken();
+                        syncAuthUI();
+                        throw new Error("Session expired. Please log in again.");
+                    }
                     const availData = await availRes.json();
                     if (!availRes.ok) {
                         throw new Error(`Failed to add window #${i + 1}: ${availData.detail || "Unknown error"}`);
