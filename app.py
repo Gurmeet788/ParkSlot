@@ -1,20 +1,23 @@
 """FastAPI entry point for ParkSlot."""
 
-from fastapi import Depends, FastAPI, Request
+from pathlib import Path
+
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+import config
 from routes.auth import router as auth_router
 from routes.bookings import router as bookings_router
 from routes.checkin import router as checkin_router
 from routes.spots import router as spots_router
-from services.auth import get_current_user, require_owner
-from services.db import get_supabase
 
 app = FastAPI(title="ParkSlot")
 
-app.mount("/static", StaticFiles(directory="static"), name="static")
-templates = Jinja2Templates(directory="templates")
+BASE_DIR = Path(__file__).resolve().parent
+
+app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
+templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 app.include_router(auth_router)
 app.include_router(spots_router)
@@ -56,25 +59,3 @@ def checkin_page(request: Request):
 def health():
     """Health check endpoint."""
     return {"status": "ok"}
-
-
-@app.get("/db-check")
-def db_check():
-    """Temporary test route to verify Supabase connectivity."""
-    result = get_supabase().table("users").select("id").limit(1).execute()
-    return {"rows": result.data}
-
-
-@app.get("/me")
-def me(current_user: dict = Depends(get_current_user)):
-    """Temporary test route returning the authenticated user."""
-    return {k: v for k, v in current_user.items() if k != "password_hash"}
-
-
-@app.get("/owner-only")
-def owner_only(current_user: dict = Depends(require_owner)):
-    """Temporary test route restricted to owners."""
-    return {
-        "ok": True,
-        "user": {k: v for k, v in current_user.items() if k != "password_hash"},
-    }
