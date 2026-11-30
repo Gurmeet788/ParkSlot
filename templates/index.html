@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkSlot — Peer-to-Peer Parking</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body class="home-page">
+    <header class="site-header">
+        <a href="/" class="brand">ParkSlot</a>
+        <nav class="home-nav">
+            <a href="/register">Log in</a>
+            <a href="/register" class="btn btn-primary btn-sm">Sign up</a>
+        </nav>
+    </header>
+
+    <main class="container home-container">
+        <section class="home-hero">
+            <h1>Your empty parking slot, earning while you're away</h1>
+            <p class="home-subtitle">List your unused driveway or spot in minutes, or book guaranteed nearby parking with instant QR check-in.</p>
+            <div class="home-cta-group">
+                <a href="/register?role=owner" class="btn btn-primary btn-lg">I have a spot</a>
+                <a href="/register?role=driver" class="btn btn-secondary btn-lg">I need parking</a>
+            </div>
+        </section>
+
+        <section class="home-slots" aria-label="Sample parking slot availability">
+            <div class="slot-grid">
+                <div class="slot-tile slot-tile--free">
+                    <span class="slot-code">A1</span>
+                    <span class="slot-label">Free 9–5</span>
+                </div>
+                <div class="slot-tile slot-tile--booked">
+                    <span class="slot-code">A2</span>
+                    <span class="slot-label">Booked</span>
+                </div>
+                <div class="slot-tile slot-tile--free">
+                    <span class="slot-code">A3</span>
+                    <span class="slot-label">Free 9–5</span>
+                </div>
+                <div class="slot-tile slot-tile--free">
+                    <span class="slot-code">A4</span>
+                    <span class="slot-label">Free 9–5</span>
+                </div>
+                <div class="slot-tile slot-tile--booked">
+                    <span class="slot-code">B1</span>
+                    <span class="slot-label">Booked</span>
+                </div>
+                <div class="slot-tile slot-tile--free">
+                    <span class="slot-code">B2</span>
+                    <span class="slot-label">Free 9–5</span>
+                </div>
+                <div class="slot-tile slot-tile--booked">
+                    <span class="slot-code">B3</span>
+                    <span class="slot-label">Booked</span>
+                </div>
+                <div class="slot-tile slot-tile--free">
+                    <span class="slot-code">B4</span>
+                    <span class="slot-label">Free 9–5</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-how">
+            <h2>How it works</h2>
+            <div class="how-grid">
+                <article class="card how-card">
+                    <span class="how-step">1</span>
+                    <h3>List your spot</h3>
+                    <p>Pin your parking space on the map, set your hourly rate, and choose the hours it's free.</p>
+                </article>
+                <article class="card how-card">
+                    <span class="how-step">2</span>
+                    <h3>Book a slot</h3>
+                    <p>Drivers search nearby spots by time window, reserve without overlaps, and get a QR pass.</p>
+                </article>
+                <article class="card how-card">
+                    <span class="how-step">3</span>
+                    <h3>Check in with QR</h3>
+                    <p>Scan the driver's QR code on arrival to verify the booking window and confirm check-in.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span><strong>ParkSlot</strong> — Peer-to-peer parking &amp; QR check-in</span>
+            <a href="https://github.com/your-username/parkslot" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+    </footer>
+</body>
+</html>

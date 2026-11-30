@@ -25,7 +25,13 @@ app.include_router(checkin_router)
 @app.get("/")
 def index(request: Request):
     """Render the home page."""
-    return templates.TemplateResponse(request=request, name="base.html")
+    return templates.TemplateResponse(request=request, name="index.html")
+
+
+@app.get("/register")
+def register_page(request: Request):
+    """Render the sign-up / log-in page."""
+    return templates.TemplateResponse(request=request, name="register.html")
 
 
 @app.get("/list-spot")

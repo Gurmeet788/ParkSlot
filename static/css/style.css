@@ -273,3 +273,315 @@ input[readonly] {
         width: 100%;
     }
 }
+
+/* Home Page Styles */
+body.home-page {
+    background: #faf8f5;
+}
+
+.btn {
+    text-decoration: none;
+}
+
+.btn-sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.95rem;
+}
+
+.btn-lg {
+    padding: 0.95rem 1.75rem;
+    font-size: 1.05rem;
+}
+
+.home-nav a.btn-primary {
+    color: #ffffff;
+}
+
+.home-nav a.btn-primary:hover {
+    background: var(--accent-hover);
+    color: #ffffff;
+}
+
+.home-container {
+    max-width: 960px;
+}
+
+.home-hero {
+    text-align: center;
+    padding: 3.5rem 0 2.5rem;
+}
+
+.home-hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    max-width: 720px;
+    margin: 0 auto 1rem;
+}
+
+.home-subtitle {
+    color: var(--muted);
+    font-size: 1.125rem;
+    max-width: 620px;
+    margin: 0 auto 2rem;
+}
+
+.home-cta-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.home-slots {
+    margin: 2rem 0 3.5rem;
+}
+
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.slot-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.1rem 0.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    text-align: center;
+}
+
+.slot-code {
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0.8;
+    margin-bottom: 0.25rem;
+}
+
+.slot-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.slot-tile--free {
+    background: var(--success-bg);
+    color: var(--accent);
+    border-color: var(--success-border);
+}
+
+.slot-tile--booked {
+    background: #eceef0;
+    color: #6b7280;
+    border-color: #d1d5db;
+}
+
+.home-how {
+    margin: 3.5rem 0;
+}
+
+.home-how h2 {
+    text-align: center;
+    font-size: 1.75rem;
+    margin-bottom: 1.75rem;
+}
+
+.how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.how-card {
+    margin-bottom: 0;
+}
+
+.how-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.85rem;
+}
+
+.how-card p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1.5rem 0;
+    margin-top: 4rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.footer-inner {
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.site-footer a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .slot-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .how-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    body.home-page .site-header {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .home-hero {
+        padding: 2rem 0 1.5rem;
+    }
+
+    .slot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Register / Login Page Styles */
+body.auth-page {
+    background: #faf8f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 480px;
+}
+
+.auth-brand-row {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.auth-brand-row .brand {
+    font-size: 1.5rem;
+}
+
+.auth-card {
+    margin-bottom: 0;
+}
+
+.auth-heading {
+    font-size: 1.65rem;
+    margin-bottom: 1.25rem;
+}
+
+.auth-card .status-msg {
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.role-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.25rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.role-card:hover {
+    border-color: var(--accent);
+}
+
+.role-card.is-selected {
+    border-color: var(--accent);
+    background: var(--success-bg);
+}
+
+.role-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.role-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.auth-switch {
+    text-align: center;
+    margin: 1.25rem 0 0;
+    font-size: 0.95rem;
+}
+
+.auth-switch a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    body.auth-page {
+        align-items: flex-start;
+        padding: 1.25rem 1rem;
+    }
+
+    .role-grid {
+        grid-template-columns: 1fr;
+    }
+}

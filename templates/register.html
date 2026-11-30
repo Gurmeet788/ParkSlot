@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account — ParkSlot</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-wrapper">
+        <div class="auth-brand-row">
+            <a href="/" class="brand">ParkSlot</a>
+        </div>
+
+        <section class="card auth-card">
+            <h1 id="authHeading" class="auth-heading">Create your account</h1>
+
+            <div id="errorBox" class="status-msg error" role="alert" aria-live="polite" style="display: none;"></div>
+
+            <form id="authForm" novalidate>
+                <div class="form-group" id="nameGroup">
+                    <label for="authName">Name</label>
+                    <input type="text" id="authName" placeholder="Your full name" autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label for="authEmail">Email</label>
+                    <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" placeholder="At least 8 characters" autocomplete="new-password">
+                </div>
+
+                <div class="form-group" id="roleGroup">
+                    <label>How will you use ParkSlot?</label>
+                    <div class="role-grid">
+                        <button type="button" class="role-card" data-role="owner" aria-pressed="false">
+                            <span class="role-title">I have a parking spot</span>
+                            <span class="role-desc">List your space and earn</span>
+                        </button>
+                        <button type="button" class="role-card" data-role="driver" aria-pressed="false">
+                            <span class="role-title">I'm looking for parking</span>
+                            <span class="role-desc">Find and book nearby spots</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn btn-primary auth-submit">Create account</button>
+            </form>
+
+            <p class="auth-switch">
+                <a href="#" id="toggleModeLink">Already have an account? Log in</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', path='/js/register.js') }}"></script>
+</body>
+</html>
