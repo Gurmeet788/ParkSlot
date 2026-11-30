@@ -2,11 +2,18 @@
 
 Share your free parking spot. Help nearby drivers find a place to park.
 
-""Live Demo" (https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)" (https://parkslot-e11j.onrender.com/)
-
-ParkSlot is a location-based parking-sharing web application that connects people with unused parking spaces to drivers looking for convenient and safe parking. Spot owners can list their parking spaces and available time slots, while drivers can search, book, and verify their reservations using QR codes.
+<p align="center">
+  <a href="https://parkslot-e11j.onrender.com/">
+    <img src="https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge" alt="Live Demo">
+  </a>
+  <a href="https://github.com/Gurmeet788/ParkSlot">
+    <img src="https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github" alt="GitHub Repository">
+  </a>
+</p>ParkSlot is a location-based parking-sharing web application that connects people with unused parking spaces to drivers looking for convenient and safe parking. Spot owners can list their parking spaces and available time slots, while drivers can search, book, and verify their reservations using QR codes.
 
 🌐 Live Application: https://parkslot-e11j.onrender.com/
+
+💻 GitHub Repository: https://github.com/Gurmeet788/ParkSlot
 
 Built for the Problem to Product Hackathon organized by GDG on Campus COMSATS Lahore.
 
@@ -134,7 +141,7 @@ Database Highlights
 
 📂 Project Structure
 
-parkslot/
+ParkSlot/
 │
 ├── app.py                  # FastAPI entry point and page routes
 ├── config.py               # Environment-based configuration
@@ -146,7 +153,7 @@ parkslot/
 │   ├── auth.py             # Authentication routes
 │   ├── spots.py            # Parking spot routes
 │   ├── bookings.py         # Booking routes
-│   └── checkin.py          # QR check-in routes
+│   └── checkin.py           # QR check-in routes
 │
 ├── services/
 │   ├── database.py         # Database client
@@ -180,10 +187,13 @@ Follow these steps to run ParkSlot locally.
 
 1. Clone the Repository
 
-git clone https://github.com/YOUR_USERNAME/parkslot.git
-cd parkslot
+git clone https://github.com/Gurmeet788/ParkSlot.git
 
-2. Create a Virtual Environment
+2. Navigate to the Project Directory
+
+cd ParkSlot
+
+3. Create a Virtual Environment
 
 Windows (PowerShell):
 
@@ -195,18 +205,18 @@ Linux / macOS:
 python -m venv venv
 source venv/bin/activate
 
-3. Install Dependencies
+4. Install Dependencies
 
 pip install -r requirements.txt
 
-4. Configure Supabase
+5. Configure Supabase
 
 1. Create a project at "Supabase" (https://supabase.com/).
 2. Open the Supabase SQL Editor.
 3. Copy the contents of "schema.sql".
 4. Execute the SQL script to create the required database tables and constraints.
 
-5. Configure Environment Variables
+6. Configure Environment Variables
 
 Create a ".env" file in the project root using ".env.example" as a reference.
 
@@ -216,7 +226,7 @@ JWT_SECRET=your-long-random-secret
 
 Important: Never commit your ".env" file or expose your Supabase service role key in frontend code or public repositories.
 
-6. Run the Application
+7. Run the Application
 
 uvicorn app:app --reload
 
@@ -224,7 +234,7 @@ Open your browser and visit:
 
 http://127.0.0.1:8000
 
-7. Run Tests
+8. Run Tests
 
 pytest
 
