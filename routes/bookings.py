@@ -40,6 +40,11 @@ def search_spots(
     radius_km: float = Query(5.0, gt=0),
 ):
     """Search available parking spots covering [start, end] within radius_km."""
+    if not (23.5 <= lat <= 37.1 and 60.8 <= lng <= 77.9):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Search is available in Pakistan only",
+        )
     if (start.tzinfo is None) != (end.tzinfo is None):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

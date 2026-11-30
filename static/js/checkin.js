@@ -95,10 +95,13 @@ async function lookupToken(token) {
         clearStatus("lookupStatus");
         document.getElementById("detailTitle").textContent = data.spot_title || "";
         document.getElementById("detailAddress").textContent = data.address || "";
-        document.getElementById("detailStart").textContent = data.starts_at || "";
-        document.getElementById("detailEnd").textContent = data.ends_at || "";
+        document.getElementById("detailStart").textContent = formatPakistanTime(data.starts_at);
+        document.getElementById("detailEnd").textContent = formatPakistanTime(data.ends_at);
         document.getElementById("detailPlate").textContent = data.plate_number || "";
-        document.getElementById("detailMessage").textContent = data.message || "";
+        const msg = (data.message || "").startsWith("Check-in opens at ")
+            ? `Check-in opens at ${formatPakistanTime(data.starts_at)}`
+            : (data.message || "");
+        document.getElementById("detailMessage").textContent = msg;
 
         verifySection.style.display = "block";
         if (data.can_check_in) {

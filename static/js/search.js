@@ -41,7 +41,10 @@ function escapeHtml(str) {
 // ── Map ───────────────────────────────────────────────────────────────────────
 
 function initMap() {
-    map = L.map("map").setView([20.5937, 78.9629], 5);   // India default
+    map = L.map("map").setView(
+        [PARKSLOT_CONFIG.map.lat, PARKSLOT_CONFIG.map.lng],
+        PARKSLOT_CONFIG.map.zoom
+    );
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
@@ -205,7 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div style="font-weight: 600;">${escapeHtml(spot.title)}</div>
                     <div style="color: var(--muted); font-size: 0.9rem;">${escapeHtml(spot.address || "")}</div>
                     <div style="margin-top: 0.3rem; font-size: 0.9rem;">
-                        📏 ${spot.distance_km} km away &nbsp;·&nbsp; 💰 ₹${spot.price_per_hour}/hr
+                        📏 ${spot.distance_km} km away &nbsp;·&nbsp; 💰 ${escapeHtml(formatPricePerHour(spot.price_per_hour))}
                     </div>`;
                 li.addEventListener("mouseenter", () => li.style.background = "var(--bg)");
                 li.addEventListener("mouseleave", () => li.style.background = "");
@@ -273,8 +276,8 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("confirmDetails").innerHTML = `
                 <p><strong>Spot:</strong> ${escapeHtml(selectedSpot.title)}</p>
                 <p><strong>Address:</strong> ${escapeHtml(selectedSpot.address || "")}</p>
-                <p><strong>From:</strong> ${bookingStart}</p>
-                <p><strong>To:</strong> ${bookingEnd}</p>
+                <p><strong>From:</strong> ${escapeHtml(formatPakistanTime(bookingStart))}</p>
+                <p><strong>To:</strong> ${escapeHtml(formatPakistanTime(bookingEnd))}</p>
                 <p><strong>Plate:</strong> ${escapeHtml(plate)}</p>
                 <p><strong>Status:</strong> confirmed</p>`;
 
@@ -300,7 +303,7 @@ function selectSpot(spot, index) {
         <strong>${escapeHtml(spot.title)}</strong>
         <div style="color: var(--muted); font-size: 0.9rem;">${escapeHtml(spot.address || "")}</div>
         <div style="margin-top: 0.3rem; font-size: 0.9rem;">
-            📏 ${spot.distance_km} km &nbsp;·&nbsp; 💰 ₹${spot.price_per_hour}/hr
+            📏 ${spot.distance_km} km &nbsp;·&nbsp; 💰 ${escapeHtml(formatPricePerHour(spot.price_per_hour))}
         </div>`;
 
     document.getElementById("bookingSection").scrollIntoView({ behavior: "smooth", block: "start" });

@@ -14,10 +14,10 @@ function setLocation(lat, lng) {
 }
 
 function initMap() {
-    const defaultLat = 28.6139;
-    const defaultLng = 77.2090;
-
-    map = L.map("map").setView([defaultLat, defaultLng], 13);
+    map = L.map("map").setView(
+        [PARKSLOT_CONFIG.map.lat, PARKSLOT_CONFIG.map.lng],
+        PARKSLOT_CONFIG.map.zoom
+    );
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
