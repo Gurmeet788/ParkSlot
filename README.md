@@ -153,7 +153,7 @@ ParkSlot/
 │   ├── auth.py             # Authentication routes
 │   ├── spots.py            # Parking spot routes
 │   ├── bookings.py         # Booking routes
-│   └── checkin.py           # QR check-in routes
+│   └── checkin.py          # QR check-in routes
 │
 ├── services/
 │   ├── database.py         # Database client
@@ -240,13 +240,49 @@ pytest
 
 ---
 
-🧪 Demo Accounts
+🧪 How to Test ParkSlot
 
-Create the following accounts through the registration page to test both user workflows.
+You can test the complete parking-sharing workflow using two separate accounts: one as a parking owner and another as a driver.
 
-Role| Email| Password
-Owner| owner.test@example.com| Test@1234
-Driver| driver.test@example.com| Test@1234
+Step 1: Register as an Owner
+
+1. Open the "ParkSlot Live Application" (https://parkslot-e11j.onrender.com/).
+2. Sign up and select "I have a spot".
+3. Enter your details and create an account.
+4. Log in to your owner account.
+5. List a parking spot by selecting any convenient location on the map.
+6. Add a suitable parking price and available date/time slots.
+
+Step 2: Register as a Driver
+
+1. Log out from your owner account.
+2. Register again using a different email address.
+3. Select "I'm looking for parking".
+4. Complete registration and log in to your driver account.
+
+Step 3: Find and Book a Parking Spot
+
+1. Open the parking search page.
+2. Search around the location where you listed your parking spot.
+3. Select a date and time that matches the owner's availability.
+4. Find the parking spot and book an available slot.
+5. View the generated QR code for your booking.
+
+Step 4: Test QR Check-in
+
+1. Log out from your driver account.
+2. Log back in using your owner account.
+3. Open the check-in page.
+4. Scan the driver's QR code or enter the booking code manually.
+5. Confirm the vehicle registration plate and complete check-in.
+
+💡 Testing Tips:
+
+- You can use your home, office, or any convenient location as a sample parking spot.
+- Remember the location and availability times so you can find the same spot using your driver account.
+- Use two different email addresses for the owner and driver accounts.
+- Make sure the selected booking time falls within the owner's availability.
+- All bookings are free in the current MVP demo.
 
 ---
 
