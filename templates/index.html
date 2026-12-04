@@ -8,8 +8,15 @@
 </head>
 <body class="home-page">
     <header class="site-header">
-        <a href="/" class="brand">ParkSlot</a>
-        <nav class="home-nav">
+        <div class="header-top">
+            <a href="/" class="brand">ParkSlot</a>
+            <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+        </div>
+        <nav id="siteNav" class="site-nav">
             <a href="/search">Find a Spot</a>
             <a href="/list-spot">List a Spot</a>
             <a href="/checkin">Check-In</a>

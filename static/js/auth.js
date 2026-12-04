@@ -41,10 +41,10 @@ function syncAuthUI(authSectionId = "authSection") {
         logoutBtn.style.display = hasToken ? "inline-flex" : "none";
     }
     if (navAuthLink) {
-        navAuthLink.style.display = hasToken ? "none" : "inline";
+        navAuthLink.style.display = hasToken ? "none" : "";
     }
     if (navSignUpBtn) {
-        navSignUpBtn.style.display = hasToken ? "none" : "inline-flex";
+        navSignUpBtn.style.display = hasToken ? "none" : "";
     }
 }
 
@@ -56,5 +56,33 @@ document.addEventListener("DOMContentLoaded", () => {
             window.location.href = "/";
         });
     }
+
+    // Mobile hamburger navigation toggle
+    const navToggle = document.getElementById("navToggle");
+    const siteNav = document.getElementById("siteNav");
+    if (navToggle && siteNav) {
+        const closeMenu = () => {
+            siteNav.classList.remove("is-open");
+            navToggle.setAttribute("aria-expanded", "false");
+        };
+
+        navToggle.addEventListener("click", () => {
+            const isOpen = siteNav.classList.toggle("is-open");
+            navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        siteNav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", closeMenu);
+        });
+
+        // Highlight active page link in navbar
+        const path = window.location.pathname;
+        siteNav.querySelectorAll("a:not(.btn)").forEach((link) => {
+            if (link.getAttribute("href") === path) {
+                link.classList.add("is-active");
+            }
+        });
+    }
+
     syncAuthUI();
 });
